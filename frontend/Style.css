@@ -1,0 +1,174 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background-color: rgb(144, 189, 248);
+    color: black;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: white;
+}
+ 
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: whitesmoke;
+    text-decoration: none;
+    padding: .5rem 1rem;
+}
+
+.nav-links li a:hover {
+    color: white ;
+}
+
+.hero{
+    height: 100vh;
+    background: linear-gradient(rgb(rgba(253, 253, 253, 0.911)), rgba(253, 253, 253, 0.911)), url("imag/imagen de ferrreteria1.jpeg") center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+font-size: 3rem;
+margin-bottom: 1rem;
+}
+
+.hero-content p {
+font-weight: bold;
+font-size: 1.5rem;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: rgb(108, 199, 252);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.btn:hover{
+    background-color:rgb(10, 144, 221) ;
+}
+
+.tienda-section{
+    padding: 5rem 2rem;
+    background-color: white;
+    text-align: center;
+}
+
+.tienda-section h2{
+    margin-bottom: 3rem;
+}
+
+.tienda-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.Tienda-iten{
+    background-color: white;
+    padding: 1rem;
+    border: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0, 0.1);
+}
+
+.tienda-iten imag{
+    width: 100%;
+    border-radius: 5px;
+}
+
+.tienda-iten h3{
+    margin: 1rem 0;
+}
+
+.precio{
+    display:block;
+    color: black;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+.compras-section{
+    padding: 5rem 2rem;
+    background-color: white;
+    text-align: center;
+}
+
+.compra-form{
+    max-width: 600px;
+    margin: 2rem auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.compra-form input,
+.compra-form select {
+    padding: 0,8 rem;
+    border: 1px solid white;
+    border-radius: 5px;
+}
+
+.contacto-section{
+    padding: 5rem 2rem;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.contacto-info{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.contacto-info i{
+    font-size: 2rem;
+    color: rgb(114, 184, 250);
+    margin-bottom: 1rem;
+}
+
+footer{
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
