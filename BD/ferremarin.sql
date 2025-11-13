@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 22-10-2025 a las 23:37:31
+-- Tiempo de generación: 03-10-2025 a las 07:25:16
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `ferrremarin`
+-- Base de datos: `ferremarin`
 --
 
 -- --------------------------------------------------------
@@ -100,21 +100,22 @@ CREATE TABLE `devolucion` (
   `idDevoluciones` int(11) NOT NULL,
   `fechaIngreso` date DEFAULT NULL,
   `idProducto` int(11) DEFAULT NULL,
+  `idEntrada` int(11) DEFAULT NULL,
+  `idUsuario` int(11) DEFAULT NULL,
   `idFactura` int(11) DEFAULT NULL,
-  `motivoDevolucion` varchar(200) DEFAULT NULL,
-  `cantidad` int(11) DEFAULT NULL
+  `motivoDevolucion` varchar(200) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `devolucion`
 --
 
-INSERT INTO `devolucion` (`idDevoluciones`, `fechaIngreso`, `idProducto`, `idFactura`, `motivoDevolucion`, `cantidad`) VALUES
-(1, '2025-10-03', 3, 1, 'el motivo es que el taladro no tiene la suficiente potencia', 2),
-(2, '2025-10-02', 8, 3, 'el motivo es que el ba?o no tiene la suficiente capacidad para almacenar agua', 1),
-(3, '2025-09-23', 6, 5, 'el motivo es que las varillas no son las correctas', 3),
-(4, '2025-09-03', 3, 6, 'el motivo es que el taladro no cumple con la funcion', 1),
-(5, '2025-03-23', 5, 6, 'los pernos no se abrieron de la forma correcta ', 4);
+INSERT INTO `devolucion` (`idDevoluciones`, `fechaIngreso`, `idProducto`, `idEntrada`, `idUsuario`, `idFactura`, `motivoDevolucion`) VALUES
+(1, '2025-10-03', 3, 2, 1, 1, 'el motivo es que el taladro no tiene la suficiente potencia'),
+(2, '2025-10-02', 8, 6, 4, 3, 'el motivo es que el ba?o no tiene la suficiente capacidad para almacenar agua'),
+(3, '2025-09-23', 6, 3, 2, 5, 'el motivo es que las varillas no son las correctas'),
+(4, '2025-09-03', 3, 6, 2, 6, 'el motivo es que el taladro no cumple con la funcion'),
+(5, '2025-03-23', 5, 3, 5, 6, 'los pernos no se abrieron de la forma correcta ');
 
 -- --------------------------------------------------------
 
@@ -126,6 +127,7 @@ CREATE TABLE `entrada` (
   `idEntrada` int(11) NOT NULL,
   `fecha` date DEFAULT NULL,
   `hora` time DEFAULT NULL,
+  `stock` int(11) DEFAULT NULL,
   `cantEntrada` int(11) DEFAULT NULL,
   `idUsuario` int(11) DEFAULT NULL,
   `idProducto` int(11) DEFAULT NULL
@@ -135,13 +137,13 @@ CREATE TABLE `entrada` (
 -- Volcado de datos para la tabla `entrada`
 --
 
-INSERT INTO `entrada` (`idEntrada`, `fecha`, `hora`, `cantEntrada`, `idUsuario`, `idProducto`) VALUES
-(1, '2025-10-02', '14:30:00', 20, 2, 1),
-(2, '2024-01-15', '10:30:00', 12, 5, 3),
-(3, '2023-07-30', '16:00:00', 1, 1, 3),
-(4, '2022-12-25', '11:20:00', 4, 2, 8),
-(5, '2021-03-08', '08:30:00', 150, 5, 6),
-(6, '2020-05-20', '10:14:00', 5, 4, 7);
+INSERT INTO `entrada` (`idEntrada`, `fecha`, `hora`, `stock`, `cantEntrada`, `idUsuario`, `idProducto`) VALUES
+(1, '2025-10-02', '14:30:00', 10, 20, 2, 1),
+(2, '2024-01-15', '10:30:00', 5, 12, 5, 3),
+(3, '2023-07-30', '16:00:00', 5, 1, 1, 3),
+(4, '2022-12-25', '11:20:00', 3, 4, 2, 8),
+(5, '2021-03-08', '08:30:00', 30, 150, 5, 6),
+(6, '2020-05-20', '10:14:00', 2, 5, 4, 7);
 
 -- --------------------------------------------------------
 
@@ -290,23 +292,22 @@ CREATE TABLE `producto` (
   `PrecioUni` int(11) DEFAULT NULL,
   `foto` varchar(250) DEFAULT NULL,
   `idCategoria` int(11) DEFAULT NULL,
-  `idMarca` int(11) DEFAULT NULL,
-  `stock` int(11) DEFAULT NULL
+  `idMarca` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `producto`
 --
 
-INSERT INTO `producto` (`idProducto`, `nombre`, `descripcion`, `cantProducto`, `PrecioUni`, `foto`, `idCategoria`, `idMarca`, `stock`) VALUES
-(1, 'Martillos', 'golpeador de acero y palo de madera', 10, 20000, 'foto', 1, 1, 4),
-(2, 'destornilladores', 'punta de acero y para sostener de plastico', 23, 15000, 'foto', 1, 2, 10),
-(3, 'taladros percutores', 'se considera por ser un taladro con fuerza suficiente', 5, 150000, 'foto', 2, 4, 5),
-(4, 'pulidoras', 'se considera con tener discos muy cortantes', 6, 150000, 'foto', 2, 4, 8),
-(5, 'pernos de expasion', 'tener la suficiente resistencia para sostener', 20, 30000, 'foto', 3, 5, 12),
-(6, 'varillas roscadas', 'son varillas con la suficiente resistencia', 100, 20000, 'foto', 3, 7, 3),
-(7, 'esmaltes sinteticos', 'se caracteriza por darle duracion a la pintura', 20, 50000, 'foto', 4, 8, 9),
-(8, 'inodoros', 'se caracteriza por ser duraderos', 3, 250000, 'foto', 5, 11, 15);
+INSERT INTO `producto` (`idProducto`, `nombre`, `descripcion`, `cantProducto`, `PrecioUni`, `foto`, `idCategoria`, `idMarca`) VALUES
+(1, 'Martillos', 'golpeador de acero y palo de madera', 10, 20000, 'foto', 1, 1),
+(2, 'destornilladores', 'punta de acero y para sostener de plastico', 23, 15000, 'foto', 1, 2),
+(3, 'taladros percutores', 'se considera por ser un taladro con fuerza suficiente', 5, 150000, 'foto', 2, 4),
+(4, 'pulidoras', 'se considera con tener discos muy cortantes', 6, 150000, 'foto', 2, 4),
+(5, 'pernos de expasion', 'tener la suficiente resistencia para sostener', 20, 30000, 'foto', 3, 5),
+(6, 'varillas roscadas', 'son varillas con la suficiente resistencia', 100, 20000, 'foto', 3, 7),
+(7, 'esmaltes sinteticos', 'se caracteriza por darle duracion a la pintura', 20, 50000, 'foto', 4, 8),
+(8, 'inodoros', 'se caracteriza por ser duraderos', 3, 250000, 'foto', 5, 11);
 
 -- --------------------------------------------------------
 
@@ -344,21 +345,20 @@ CREATE TABLE `usuario` (
   `direccion` varchar(60) DEFAULT NULL,
   `pass` varchar(20) DEFAULT NULL,
   `idTipoDocum` int(11) DEFAULT NULL,
-  `idCargo` int(11) DEFAULT NULL,
-  `numDocum` int(11) DEFAULT NULL
+  `idCargo` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuario`
 --
 
-INSERT INTO `usuario` (`idUsuario`, `NombreCompleto`, `correo`, `telefono`, `direccion`, `pass`, `idTipoDocum`, `idCargo`, `numDocum`) VALUES
-(1, 'Duban ospina ortiz', 'dubanortiz123@gmail.com', 3145678902, 'carrera-12 manzana/2 calle 2 los martirez', 'duban345', 1, 1, 1123535523),
-(2, 'pepe perez', 'pepePerez23@gmail.com', 3256783245, 'Cra. 2 N? 4B-62 B, Barrio Baltazar', 'pepe124', 5, 2, 2147483647),
-(3, 'clementina ospina', 'clementinapErez23@gmail.com', 3208516932, 'Cra. 2A No. 4A-188 B, Chapeton', 'clement1234', 1, 1, 1003456789),
-(4, 'arnulfo trujillo', 'arnolfodelaestrella@gmail.com', 3146236647, 'Cll. 18 No. 7-52 B, Interlaken', 'Delaestrella2005', 2, 1, 1104543480),
-(5, 'allison murillo', 'allisonmurillo234@gmail.com', 3124598368, 'Cll. 23 N? 3-123, Barrio La Estacion', 'alli2345', 4, 2, 1234567982),
-(6, 'alejandra ospina', 'marialejandra123@gmail.com', 3125677334, 'Cra. 4a N. 4-18, Barrio La Pola parte alta', 'alejandra234', 2, 1, 1234567891);
+INSERT INTO `usuario` (`idUsuario`, `NombreCompleto`, `correo`, `telefono`, `direccion`, `pass`, `idTipoDocum`, `idCargo`) VALUES
+(1, 'Duban ospina ortiz', 'dubanortiz123@gmail.com', 3145678902, 'carrera-12 manzana/2 calle 2 los martirez', 'duban345', 1, 1),
+(2, 'pepe perez', 'pepePerez23@gmail.com', 3256783245, 'Cra. 2 N? 4B-62 B, Barrio Baltazar', 'pepe124', 5, 2),
+(3, 'clementina ospina', 'clementinapErez23@gmail.com', 3208516932, 'Cra. 2A No. 4A-188 B, Chapeton', 'clement1234', 1, 1),
+(4, 'arnulfo trujillo', 'arnolfodelaestrella@gmail.com', 3146236647, 'Cll. 18 No. 7-52 B, Interlaken', 'Delaestrella2005', 2, 1),
+(5, 'allison murillo', 'allisonmurillo234@gmail.com', 3124598368, 'Cll. 23 N? 3-123, Barrio La Estacion', 'alli2345', 4, 2),
+(6, 'alejandra ospina', 'marialejandra123@gmail.com', 3125677334, 'Cra. 4a N. 4-18, Barrio La Pola parte alta', 'alejandra234', 2, 1);
 
 --
 -- Índices para tablas volcadas
@@ -390,6 +390,8 @@ ALTER TABLE `detallefactura`
 ALTER TABLE `devolucion`
   ADD PRIMARY KEY (`idDevoluciones`),
   ADD KEY `idProducto` (`idProducto`),
+  ADD KEY `idEntrada` (`idEntrada`),
+  ADD KEY `idUsuario` (`idUsuario`),
   ADD KEY `idFactura` (`idFactura`);
 
 --
@@ -555,6 +557,8 @@ ALTER TABLE `detallefactura`
 --
 ALTER TABLE `devolucion`
   ADD CONSTRAINT `devolucion_ibfk_1` FOREIGN KEY (`idProducto`) REFERENCES `producto` (`idProducto`),
+  ADD CONSTRAINT `devolucion_ibfk_2` FOREIGN KEY (`idEntrada`) REFERENCES `entrada` (`idEntrada`),
+  ADD CONSTRAINT `devolucion_ibfk_3` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`),
   ADD CONSTRAINT `devolucion_ibfk_4` FOREIGN KEY (`idFactura`) REFERENCES `factura` (`idFactura`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
