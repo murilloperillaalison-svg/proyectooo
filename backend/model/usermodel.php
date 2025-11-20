@@ -25,4 +25,15 @@ class usermodel {
         $stmt->execute([$NombreCompleto, $correo, $telefono, $direccion,
     $pass, $idTipoDocum, $numDocum]);
     }
+
+    
+    // Listar productos
+    public function getuser() {
+        $query = "SELECT * FROM " . $this->table_name;
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    
 }

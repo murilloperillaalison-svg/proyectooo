@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>insertar usuario</title>
-    <link rel="stylesheet" href="hola.css">
+    <link rel="stylesheet" href="css/insert_user.css">
 </head>
 
-<body>
+<body>  
+  
     <!-- <?php var_dump($docums); ?> -->
-     <h1>insertar usuariosssss</h1>
 
 
     <form action="index.php?action=insertuser" method="POST">
 
-        <h2>Registro de Usuario</h2>
+        <h2>Insertar usuario</h2>
 
         <label for="idTipoDocum">Tipo de documento</label>
         <select id="idTipoDocum" name="idTipoDocum" required>
@@ -28,14 +28,13 @@
         <label for="numDocum">Número de documento</label>
         <input type="text" id="numDocum" name="numDocum" placeholder="Ingrese su número de documento" required>
 
-        <label for="NombreCompleto">Nombre</label>
+        <label for="NombreCompleto">Nombre Completo</label>
         <input type="text" id="NombreCompleto" name="NombreCompleto" placeholder="Ingrese su nombre" required>
 
-        <label for="apellido">Apellidos</label>
-        <input type="text" id="apellido" name="apellido" placeholder="Ingrese sus apellidos" required>
-
         <label for="correo">Correo electrónico</label>
-        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>    
+        <label for="telefono">Telefono</label><input type="text" name="telefono">
+        <label for="direccion">direccion</label><input type="text" name="direccion">
 
         <label for="pass">Contraseña</label>
         <input type="password" id="pass" name="pass" placeholder="Ingrese una contraseña" minlength="6" required>

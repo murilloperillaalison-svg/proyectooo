@@ -1,7 +1,9 @@
 <?php
 require_once './controllers/usercontroller.php';
 require_once './controllers/tipdocumcontroller.php';
+require_once './controllers/productocontroller.php';
 
+$productController = new productocontroller();
 $userController = new usercontroller();
 $tipdocumController = new tipdocumcontroller();
 
@@ -23,4 +25,19 @@ switch ($action) {
     default:
         include 'views/dashboard.php';
         break;
+
+        case 'insertproducto':
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $productController->insertProducto();
+        include 'views/dashboard.php';
+    } else {
+        include 'views/insert_producto.php';
+    }
+    break;
+
+case 'listproducto':
+    $productos = $productController->listProductos();
+    include 'views/list_producto.php';
+    break;
+
 }
