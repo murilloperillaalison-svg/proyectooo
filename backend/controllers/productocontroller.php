@@ -3,6 +3,7 @@
 require_once 'config/database.php';
 require_once 'model/productomodel.php';
 
+
 class productocontroller {
     private $db;
     private $productomodel;
@@ -48,6 +49,33 @@ class productocontroller {
     }
 
     public function listProductos() {
-        return $this->productomodel->getProductos();
+
+    if (isset($_GET['buscar']) && $_GET['buscar'] !== "") {
+        return $this->productomodel->buscarProductos($_GET['buscar']);
     }
+
+    return $this->productomodel->getProductos();
+}
+
+
+public function deleteProducto()
+{
+    if (!empty($_POST['codigo'])) {
+
+        $codigo = $_POST['codigo'];
+
+        if ($this->model->deleteProducto($codigo)) {
+            echo "<script>alert('Producto eliminado correctamente');</script>";
+        } else {
+            echo "<script>alert('No se pudo eliminar el producto');</script>";
+        }
+
+    } else {
+        echo "<script>alert('Debe ingresar un código');</script>";
+    }
+
+    $this->verProducto();
+}
+
+
 }

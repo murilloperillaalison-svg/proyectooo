@@ -37,14 +37,19 @@ class productomodel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-     //metodo para obtener los productos por noombre
-     public function getProducto($cantProducto)
-    {
-        
-        $query = "SELECT * FROM " . $this->table . " WHERE nombre LIKE ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt -> execute(['%' . $name . '%']);
-         return $stmt->fetchALL(PDO::FETCH_ASSOC);
-    }
+    public function buscarProductos($nombre) {
+    $query = "SELECT * FROM producto WHERE nombre LIKE ?";
+    $stmt = $this->conn->prepare($query);
+    $stmt->execute(["%$nombre%"]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+public function deleteProducto($codigoProducto){
+    $sql = "DELETE FROM productos WHERE codigo = :codigo";
+    $stmt = $this->db->prepare($sql);
+    $stmt->bindParam(':codigo', $codigoProducto);
+    return $stmt->execute();
+}
+
 
 }

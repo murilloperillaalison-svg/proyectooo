@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Listado de Productos</title>
+     <link rel="stylesheet" href="css/estilo_tablas.css">  
 </head>
 <body>
 
@@ -11,9 +12,13 @@
 <!-- FORMULARIO DE BUSQUEDA -->
 <h3>Buscar producto por nombre</h3>
 
-<form method="GET" action="">
+<form method="GET" action="index.php">
+    <input type="hidden" name="action" value="listproducto">
+
     <label>Nombre:</label>
-    <input type="text" name="buscar" value="<?= isset($_GET['buscar']) ? $_GET['buscar'] : '' ?>">
+    <input type="text" name="buscar" 
+        value="<?= isset($_GET['buscar']) ? $_GET['buscar'] : '' ?>">
+
     <button type="submit">Buscar</button>
 </form>
 
