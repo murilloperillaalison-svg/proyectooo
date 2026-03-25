@@ -1,0 +1,383 @@
+/* ========================================
+   PAGINAPRINCIPAL.CSS
+   Estilos específicos para index.html
+   ======================================== */
+
+/* ===== FIX LOGO (clase logo-imag en index.php) ===== */
+.logo-imag {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo-imag:hover {
+  transform: rotate(360deg);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #2f6df6;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  height: 50px;
+  width: auto;
+}
+
+.nav-logo span {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+}
+
+   /* ========== HERO / CAROUSEL ========== */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(rgba(253, 253, 253, 0.911), rgba(253, 253, 253, 0.911)), 
+              url("../Imag/imagen de ferrreteria1.jpeg") center/cover;
+}
+
+.carouselslide {
+  margin-top: 150px;
+  position: relative;
+}
+
+.carouselslide h1 {
+  color: black;
+  position: absolute;
+  top: 290px;
+  left: 300px;
+  z-index: 10;
+  text-shadow: 0 0 20px rgb(255, 255, 255);
+  font-size: 3rem;
+  font-weight: 800;
+  animation: fadeInDown 0.8s ease-in-out;
+}
+
+.carouselslide p {
+  color: black;
+  position: absolute;
+  top: 230px;
+  left: 400px;
+  z-index: 10;
+  text-shadow: 0 0 20px rgb(255, 255, 255);
+  font-size: 1.5rem;
+  font-weight: bold;
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+.carouselslide a {
+  position: absolute;
+  top: 330px;
+  left: 520px;
+  z-index: 10;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.hero-content p {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* ========== CAROUSEL BOOTSTRAP ========== */
+.carousel-item img {
+  height: 500px;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  z-index: 10;
+}
+
+/* ========== SECCIÓN HERO TEXT ========== */
+#Inicio .text-center {
+  background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(137, 207, 240, 0.05) 100%);
+  padding: 3rem 2rem;
+  border-radius: 15px;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+#Inicio h1 {
+  font-weight: 800;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#Inicio .lead {
+  font-size: 1.4rem;
+  color: #6c757d;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+/* ========== LIFESTYLE IMAGES ========== */
+.lifestyle-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  height: 350px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.lifestyle-card:hover {
+  transform: scale(1.02);
+}
+
+.lifestyle-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.lifestyle-card:hover img {
+  transform: scale(1.1);
+}
+
+.lifestyle-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  z-index: 2;
+}
+
+.lifestyle-overlay h3 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.lifestyle-overlay p {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+/* ========== CALL TO ACTION ========== */
+.cta-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, #0d6efd 0%, #89CFF0 100%);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(13, 110, 253, 0.3);
+  margin: 4rem 0;
+}
+
+.cta-section h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.cta-section .lead {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.95);
+}
+
+.cta-section .btn-light {
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cta-section .btn-light:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ========== PRODUCTOS DESTACADOS ========== */
+.productos-destacados {
+  padding: 4rem 0;
+}
+
+.productos-destacados h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 3rem;
+}
+
+.productos-destacados .card {
+  border: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.productos-destacados .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+.productos-destacados .text-success {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* ========== SECCIÓN NOSOTROS ========== */
+#Nosotros {
+  background-color: var(--light-bg);
+  padding: 5rem 2rem;
+  border-radius: 15px;
+}
+
+#Nosotros .section-title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+#Nosotros .lead {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #495057;
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+
+.mision-vision-card {
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 15px;
+  height: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.mision-vision-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.mision-vision-card i {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+/* ========== CONTACTO ========== */
+#Contacto {
+  padding: 5rem 2rem;
+  background-color: rgb(228, 225, 225);
+  text-align: center;
+}
+
+.contacto-info {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.contacto-info i {
+  font-size: 2rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .carouselslide h1 {
+    font-size: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .carouselslide p {
+    font-size: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .carouselslide a {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+
+  .lifestyle-card {
+    height: 250px;
+  }
+
+  .contacto-info {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,188 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.tipodoc-page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+}
+
+/* Botón superior centrado */
+.top-actions {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Contenedor de tabla */
+.table-wrapper {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* Tabla */
+.tipodoc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tipodoc-table th {
+    background: #007bff;
+    color: #fff;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.98rem;
+}
+
+.tipodoc-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.tipodoc-table tr:hover {
+    background: #f7fbff;
+}
+
+.tipodoc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Centrar columna de acciones */
+.tipodoc-table th:last-child,
+.tipodoc-table td:last-child {
+    text-align: center;
+}
+
+/* Botones editar/eliminar centrados */
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions form {
+    margin: 0;
+}
+
+/* Botones generales */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Botón nuevo */
+.btn-new {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.btn-new:hover {
+    background: #138496;
+}
+
+/* Botón editar */
+.btn-edit {
+    background: #1976d2;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background: #0d5bb5;
+}
+
+/* Botón eliminar */
+.btn-delete {
+    background: #e53935;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #c62828;
+}
+
+/* Alertas */
+.alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.alert.success {
+    background: #eafaf1;
+    color: #1e7e34;
+    border: 1px solid #b7ebc6;
+}
+
+.alert.error {
+    background: #fdecec;
+    color: #b02a37;
+    border: 1px solid #f5c2c7;
+}
+
+/* Botón dashboard centrado */
+.bottom-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-dashboard {
+    display: inline-block;
+    background: #0066ff;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.25);
+    transition: 0.2s ease;
+}
+
+.btn-dashboard:hover {
+    background: #0052cc;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tipodoc-table th,
+    .tipodoc-table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-dashboard {
+        width: auto;
+        text-align: center;
+    }
+}
